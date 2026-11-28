@@ -1,0 +1,16 @@
+{
+    "name": "maarheeze",
+    "owner": {
+        "name": "Wietse Warendorff"
+    },
+    "metadata": {
+        "description": "Claude Code plugins by Maarheeze"
+    },
+    "plugins": [
+        {
+            "name": "context-loader",
+            "source": "./plugins/context-loader",
+            "description": "Loads the context repository that a project names into every session"
+        }
+    ]
+}

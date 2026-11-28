@@ -1,0 +1,9 @@
+{
+    "name": "context-loader",
+    "version": "1.0.0",
+    "description": "Loads the context repository that a project names into every session",
+    "author": {
+        "name": "Wietse Warendorff"
+    },
+    "license": "MIT"
+}
