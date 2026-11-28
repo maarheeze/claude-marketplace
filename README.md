@@ -15,9 +15,9 @@ project.
 
 ## Plugins
 
-| Plugin           | What it does                                                         |
-|------------------|----------------------------------------------------------------------|
-| `context-loader` | Loads the context repository that a project names into every session |
+| Plugin           | What it does                                                           |
+|------------------|------------------------------------------------------------------------|
+| `context-loader` | Loads the context repositories that a project names into every session |
 
 ## context-loader
 
@@ -29,26 +29,27 @@ Every person installs it once:
 
 ### Use it in a project
 
-Name the context repository in the project's committed `.claude/settings.json`. If
+Name the context repositories in the project's committed `.claude/settings.json`. If
 the file already exists, add the `env` key to it.
 
 ```json
 {
     "env": {
-        "CONTEXT_REPOSITORY": "acme/guidelines"
+        "CONTEXT_REPOSITORIES": "acme/guidelines, acme/docs"
     }
 }
 ```
 
-The value is a GitHub repository (`owner/repository`) or any git URL. Use an SSH URL,
-such as `git@github.com:acme/guidelines.git`, for a private repository: it is then
-downloaded with each person's own key.
+The repositories are separated by commas. Each one is a GitHub repository
+(`owner/repository`) or any git URL. Use an SSH URL, such as
+`git@github.com:acme/guidelines.git`, for a private repository: it is then downloaded
+with each person's own key.
 
-At every session start, including after `/compact`, the plugin downloads that
+At every session start, including after `/compact`, the plugin downloads each
 repository, or updates its copy in `~/.cache/context-loader/`, and puts its context
-in the session. A change pushed to the repository arrives at the next session start.
-Without a connection, the last downloaded copy is used. A project without the setting
-gets nothing.
+in the session, in the order listed. A change pushed to a repository arrives at the
+next session start. Without a connection, the last downloaded copy is used. A project
+without the setting gets nothing.
 
 ### Remind people who have not installed it
 
@@ -74,7 +75,7 @@ install it, add this hook to the same `.claude/settings.json`:
 
 ### Writing a context repository
 
-The repository needs one file: `hooks/session-start.sh`. The plugin runs it with
+A context repository needs one file: `hooks/session-start.sh`. The plugin runs it with
 bash, and everything it prints goes into the session's context. What it prints is up
 to the repository: guidelines, documentation, or another repository's context with
 its own on top. [maarheeze/guidelines](https://github.com/maarheeze/guidelines) is an

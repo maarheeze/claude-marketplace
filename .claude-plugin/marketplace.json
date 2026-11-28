@@ -10,7 +10,7 @@
         {
             "name": "context-loader",
             "source": "./plugins/context-loader",
-            "description": "Loads the context repository that a project names into every session"
+            "description": "Loads the context repositories that a project names into every session"
         }
     ]
 }
