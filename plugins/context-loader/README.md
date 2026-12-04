@@ -31,9 +31,14 @@ with each person's own key.
 
 At every session start, including after `/compact`, the plugin downloads each
 repository, or updates its copy in `~/.cache/context-loader/`, and puts its context
-in the session, in the order listed. A change pushed to a repository arrives at the
-next session start. Without a connection, the last downloaded copy is used. A project
-without the setting gets nothing.
+in the session, in the order listed. Without a connection, the last downloaded copy is
+used. A project without the setting gets nothing.
+
+A session that stays open for days is kept up to date once a day. On the first message
+after the day changed, the plugin downloads the repositories again. When their context
+changed, the new version goes into the session. When a file in the project's
+`.claude/rules/` changed, such as after a pull, the session is told to read it again.
+Every other message only reads the date the session was last checked.
 
 ## Writing a context repository
 

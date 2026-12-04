@@ -13,43 +13,11 @@ set -u
 
 [ -n "${CONTEXT_REPOSITORIES:-}" ] || exit 0
 
-# Give up on a stalled connection after 10 seconds and use the cached copy.
-git_offline_safe=(-c http.lowSpeedLimit=1000 -c http.lowSpeedTime=10)
+source "$(dirname "${BASH_SOURCE[0]}")/context.sh"
 
-load_repository() {
-    local repository="$1"
-    local url
-    local directory
+session="$(session_id_from_input)"
+context="$(load_context)"
 
-    case "${repository}" in
-        *:*) url="${repository}" ;;
-        *) url="https://github.com/${repository}.git" ;;
-    esac
+printf '%s\n' "${context}"
 
-    directory="${HOME}/.cache/context-loader/$(printf '%s' "${repository}" | tr -c 'A-Za-z0-9._-' '-')"
-
-    if [ -d "${directory}/.git" ]; then
-        git "${git_offline_safe[@]}" -C "${directory}" pull --quiet --ff-only >/dev/null 2>&1
-    else
-        mkdir -p "$(dirname "${directory}")"
-        git "${git_offline_safe[@]}" clone --quiet --depth 1 -- "${url}" "${directory}" >/dev/null 2>&1
-    fi
-
-    if [ -f "${directory}/hooks/session-start.sh" ]; then
-        bash "${directory}/hooks/session-start.sh"
-    else
-        printf 'The context repository %s could not be downloaded. Tell the user before\n' "${repository}"
-        printf 'starting the task: none of its context is loaded.\n'
-    fi
-}
-
-IFS=',' read -r -a repositories <<< "${CONTEXT_REPOSITORIES}"
-
-for repository in "${repositories[@]}"; do
-    repository="${repository#"${repository%%[![:space:]]*}"}"
-    repository="${repository%"${repository##*[![:space:]]}"}"
-
-    [ -n "${repository}" ] || continue
-
-    load_repository "${repository}"
-done
+remember_session "${session}" "${context}"

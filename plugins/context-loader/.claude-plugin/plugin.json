@@ -1,6 +1,6 @@
 {
     "name": "context-loader",
-    "version": "2.0.0",
+    "version": "2.1.0",
     "description": "Loads the context repositories that a project names into every session",
     "author": {
         "name": "Wietse Warendorff"
