@@ -4,12 +4,43 @@ Loads the context repositories that a project names into every session.
 
 ## Install
 
-Every person installs it once, at user scope:
+Every person does this once. The terminal and the desktop app share these settings,
+so doing it in one of them is enough.
 
-```
-/plugin marketplace add maarheeze/claude-marketplace
-/plugin install context-loader@maarheeze
-```
+1. Add the marketplace and turn on its auto-update.
+
+   - In the terminal: run `/plugin marketplace add maarheeze/claude-marketplace`, then
+     `/plugin`, open **Marketplaces**, select `maarheeze` and turn on auto-update.
+   - In the desktop app: use the auto-update switch under **Plugins** if the app shows
+     one. Otherwise ask your agent: "Add the maarheeze marketplace with auto-update on
+     to my user settings, as described in the context-loader README." It adds this to
+     your user settings:
+
+     ```json
+     {
+         "extraKnownMarketplaces": {
+             "maarheeze": {
+                 "source": {
+                     "source": "github",
+                     "repo": "maarheeze/claude-marketplace"
+                 },
+                 "autoUpdate": true
+             }
+         }
+     }
+     ```
+
+2. Start a new session and install the plugin at user scope. In the desktop app: click
+   **+** next to the prompt box, choose **Add plugins** (or **Plugins**, then **Browse
+   plugins**), and install `context-loader`. In the terminal:
+
+   ```
+   /plugin install context-loader@maarheeze
+   ```
+
+From then on, new versions arrive by themselves: Claude Code checks for one in every
+new session, within ten minutes of the first message, and the session after that runs
+it.
 
 ## Use it in a project
 
